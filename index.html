@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e18">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="The Beautiful Accident — a private-feeling digital memory capsule. A mistaken reply, a first hello, and a friendship that became a foundation.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>The Beautiful Accident — An Archive of Us</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="assets/first-tiktok-dm.jpg" as="image" fetchpriority="low">
+  <script>
+    /* Progressive enhancement flag + theme restore (avoids a flash of wrong theme). */
+    document.documentElement.classList.add('js');
+    try {
+      var storedTheme = localStorage.getItem('tba-theme');
+      if (storedTheme === 'midnight' || storedTheme === 'ivory') {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      }
+    } catch (e) { /* private mode — defaults are fine */ }
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/scene.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the archive</a>
+
+  <!-- The fixed WebGL layer. It is decorative only; every memory below is real HTML. -->
+  <div id="scene-shell" aria-hidden="true">
+    <canvas id="archive-scene"></canvas>
+    <div class="scene-fallback">
+      <div class="fallback-orbit orbit-a"></div>
+      <div class="fallback-orbit orbit-b"></div>
+      <div class="fallback-orbit orbit-c"></div>
+      <div class="fallback-core"></div>
+      <div class="fallback-grid"></div>
+    </div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="route-wipe" id="routeWipe" aria-hidden="true"></div>
+  <div class="node-tip" id="nodeTip" aria-hidden="true" hidden></div>
+
+  <!-- =============================================================== TOPBAR -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#/" aria-label="The Beautiful Accident — return to the archive core">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img"><path d="M24 2.8 42.3 13.4v21.2L24 45.2 5.7 34.6V13.4Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M24 8.2 37.5 16v16L24 39.8 10.5 32V16Z" fill="none" stroke="currentColor" stroke-width=".55" opacity=".55"/><text x="24" y="30.2" text-anchor="middle" font-size="15" font-family="Georgia,serif" fill="currentColor">B</text></svg>
+      </span>
+      <span class="brand-word">THE BEAUTIFUL ACCIDENT<small>AN ARCHIVE OF US · <span lang="am">የእኛ መዝገብ</span></small></span>
+    </a>
+
+    <nav class="topnav" aria-label="Primary chapters">
+      <a href="#/origin">Origin</a>
+      <a href="#/signal">Signal</a>
+      <a href="#/voice">Voice</a>
+      <a href="#/meeting">Meeting</a>
+      <a href="#/archive">Archive</a>
+      <a href="#/letter">Letter</a>
+    </nav>
+
+    <div class="top-status">
+      <span class="status-light" aria-hidden="true"></span>
+      <span id="chapterHud">CORE</span>
+      <span class="status-divider" aria-hidden="true"></span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <span class="theme-ico" aria-hidden="true"></span>
+        <span id="themeLabel">MIDNIGHT</span>
+      </button>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span><b>MENU</b>
+    </button>
+  </header>
+
+  <!-- ========================================================== MOBILE MENU -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Chapter menu" hidden>
+    <div class="mobile-menu-head">
+      <span>CHAPTERS · <span lang="am">ምዕራፎች</span></span>
+      <button id="menuClose" type="button" aria-label="Close chapter menu">CLOSE ×</button>
+    </div>
+    <a href="#/"><b>·</b><span>The core<small lang="am">አካባቢው</small></span></a>
+    <a href="#/origin"><b>00</b><span>The origin<small lang="am">መነሻ</small></span></a>
+    <a href="#/signal"><b>01</b><span>The first signal<small lang="am">የመጀመሪያው ምልክት</small></span></a>
+    <a href="#/voice"><b>02</b><span>The first voice<small lang="am">የመጀመሪያው ድምጽ</small></span></a>
+    <a href="#/mystery"><b>03</b><span>The mystery file<small lang="am">የምስጢር ፋይል</small></span></a>
+    <a href="#/plan"><b>04</b><span>The first plan<small lang="am">የመጀመሪያው እቅድ</small></span></a>
+    <a href="#/meeting"><b>05</b><span>The first meeting<small lang="am">የመጀመሪያው ግንኙነት</small></span></a>
+    <a href="#/hands"><b>06</b><span>Two hands<small lang="am">ሁለት እጆች</small></span></a>
+    <a href="#/frames"><b>07</b><span>Frames<small lang="am">ፍሬሞች</small></span></a>
+    <a href="#/motion"><b>08</b><span>Moving memories<small lang="am">በእንቅስቃሴ ያሉ ትዝታዎች</small></span></a>
+    <a href="#/archive"><b>09</b><span>The whole archive<small lang="am">ሙሉ መዝገቡ</small></span></a>
+    <a href="#/disciplines"><b>10</b><span>Two disciplines<small lang="am">ሁለት ሙያ</small></span></a>
+    <a href="#/letter"><b>11</b><span>The letter<small lang="am">ደብዳቤው</small></span></a>
+    <div class="mobile-menu-foot">
+      <span>EST. 17 FEBRUARY 2022</span>
+      <span>HEADPHONES RECOMMENDED</span>
+    </div>
+  </nav>
+
+  <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ========================================================= CHAPTER RAIL -->
+  <nav class="chapter-rail" aria-label="Chapter navigation">
+    <a href="#/" data-rail="hub"><span>00</span><b>The core</b></a>
+    <a href="#/origin" data-rail="origin"><span>01</span><b>The origin</b></a>
+    <a href="#/signal" data-rail="signal"><span>02</span><b>First signal</b></a>
+    <a href="#/voice" data-rail="voice"><span>03</span><b>First voice</b></a>
+    <a href="#/mystery" data-rail="mystery"><span>04</span><b>Mystery file</b></a>
+    <a href="#/plan" data-rail="plan"><span>05</span><b>First plan</b></a>
+    <a href="#/meeting" data-rail="meeting"><span>06</span><b>First meeting</b></a>
+    <a href="#/hands" data-rail="hands"><span>07</span><b>Two hands</b></a>
+    <a href="#/frames" data-rail="frames"><span>08</span><b>Frames</b></a>
+    <a href="#/motion" data-rail="motion"><span>09</span><b>Moving</b></a>
+    <a href="#/archive" data-rail="archive"><span>10</span><b>Archive</b></a>
+    <a href="#/disciplines" data-rail="disciplines"><span>11</span><b>Foundation</b></a>
+    <a href="#/letter" data-rail="letter"><span>12</span><b>The letter</b></a>
+  </nav>
+
+  <main id="main" class="views">
+
+    <!-- ============================================================== HUB -->
+    <section class="view view-hub is-active" id="view-hub" data-route="#/" data-title="The Beautiful Accident — An Archive of Us" aria-labelledby="hub-title">
+      <div class="hero-hud hero-hud-left" aria-hidden="true">
+        <span>FIELD RECORD / 001</span>
+        <span>MEMORY CORE / ONLINE</span>
+        <span>FOUNDATION / STABLE</span>
+      </div>
+      <div class="hero-hud hero-hud-right" aria-hidden="true">
+        <span>CODE <i>×</i> CONCRETE</span>
+        <span>SIGNAL <i>×</i> SOUL</span>
+        <span>ACCIDENT <i>×</i> BLESSING</span>
+      </div>
+
+      <div class="hub-hero shell">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-rule"></span>
+          <span>A PRIVATE-FEELING MEMORY CAPSULE</span>
+          <span class="eyebrow-rule"></span>
+        </div>
+
+        <p class="hero-signal"><span class="pulse-dot" aria-hidden="true"></span> SIGNAL RECEIVED · 17 FEB 2022 · 18:55</p>
+
+        <h1 id="hub-title" class="split">THE BEAUTIFUL<br><em>ACCIDENT</em></h1>
+
+        <p class="hero-am" lang="am">በስህተት የጀመረ፤ መሠረት የሆነ።</p>
+        <p class="hero-subtitle">AN ARCHIVE OF US</p>
+        <p class="hero-lede">Some of the best things in life arrive by mistake.<br><span>And some become a foundation.</span></p>
+
+        <div class="hero-names">
+          <span>FOR BETHY</span><i aria-hidden="true">·</i><span lang="am">ማማዬ</span><i aria-hidden="true">·</i><span lang="am">እናቴ</span>
+        </div>
+
+        <div class="hero-actions">
+          <button class="primary-action" id="openArchive" type="button">
+            <span class="action-copy"><b>OPEN THE ARCHIVE</b><small lang="am">መዝገቡን ክፈት</small></span>
+            <span class="action-arrow" aria-hidden="true">↘</span>
+          </button>
+          <a class="ghost-action" href="#/letter">READ THE LETTER <span aria-hidden="true">→</span></a>
+        </div>
+
+        <p class="hero-note">HEADPHONES RECOMMENDED FOR ONE PARTICULAR MEMORY</p>
+      </div>
+
+      <!-- Chapter deck: every chapter routes to its own cinematic view. -->
+      <div class="hub-deck shell" aria-labelledby="deck-title">
+        <div class="deck-head">
+          <div class="section-kicker"><span>INDEX</span> ELEVEN CHAPTERS <em lang="am">አስራ አንድ ምዕራፍ</em></div>
+          <h2 id="deck-title" class="split">Choose a <em>memory.</em></h2>
+          <p class="deck-note">Each chapter is its own room in the museum. The core in the background listens — tap a numbered node in 3D, or pick a card below.</p>
+        </div>
+
+        <ol class="deck-grid">
+          <li><a class="deck-card" href="#/origin" data-tilt>
+            <span class="deck-num">01</span>
+            <span class="deck-body"><b>The Origin</b><small lang="am">መነሻ</small><em>A wrong reply. A right connection.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="deck-card" href="#/signal" data-tilt>
+            <span class="deck-num">02</span>
+            <span class="deck-body"><b>The First Signal</b><small lang="am">የመጀመሪያው ምልክት</small><em>One tiny “Hi.” — 17 Feb 2022, 6:55 PM.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="deck-card" href="#/voice" data-tilt>
+            <span class="deck-num">03</span>
+            <span class="deck-body"><b>The First Voice</b><small lang="am">የመጀመሪያው ድምጽ</small><em>An Amharic poem, kept exactly as recorded.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="deck-card" href="#/mystery" data-tilt>
+            <span class="deck-num">04</span>
+            <span class="deck-body"><b>The Mystery File</b><small lang="am">የምስጢር ፋይል</small><em>01:32 AM — hoodie, arm, plenty of mystery.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="deck-card" href="#/plan" data-tilt>
+            <span class="deck-num">05</span>
+            <span class="deck-body"><b>The First Plan</b><small lang="am">የመጀመሪያው እቅድ</small><em>ሰኔ 4, 2014 E.C. — the date we first imagined.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="deck-card" href="#/meeting" data-tilt>
+            <span class="deck-num">06</span>
+            <span class="deck-body"><b>The First Meeting</b><small lang="am">የመጀመሪያው ግንኙነት</small><em>Bar Centro, Piassa — 21 May 2022, before noon.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="deck-card" href="#/hands" data-tilt>
+            <span class="deck-num">07</span>
+            <span class="deck-body"><b>Two Hands</b><small lang="am">ሁለት እጆች</small><em>A whole foundation, held in one frame.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="deck-card" href="#/frames" data-tilt>
+            <span class="deck-num">08</span>
+            <span class="deck-body"><b>The Story in Frames</b><small lang="am">በፎቶዎች ውስጥ ያለው ታሪክ</small><em>A hand-picked strip from the shelf.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="deck-card" href="#/motion" data-tilt>
+            <span class="deck-num">09</span>
+            <span class="deck-body"><b>Moving Memories</b><small lang="am">በእንቅስቃሴ ያሉ ትዝታዎች</small><em>Three original clips. Press play yourself.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="deck-card" href="#/archive" data-tilt>
+            <span class="deck-num">10</span>
+            <span class="deck-body"><b>The Whole Archive</b><small lang="am">ሙሉ መዝገቡ</small><em>Every frame we kept — all 72.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="deck-card" href="#/disciplines" data-tilt>
+            <span class="deck-num">11</span>
+            <span class="deck-body"><b>Two Disciplines</b><small lang="am">ሁለት ሙያ · አንድ መሠረት</small><em>Code meets concrete. We found a foundation.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="deck-card deck-card-gold" href="#/letter" data-tilt>
+            <span class="deck-num">12</span>
+            <span class="deck-body"><b>The Letter</b><small lang="am">ደብዳቤው</small><em>Gratitude, gentle humour, and a new address.</em></span>
+            <span class="deck-arrow" aria-hidden="true">↗</span>
+          </a></li>
+        </ol>
+      </div>
+
+      <footer class="hub-foot shell">
+        <span>ARCHIVE 001 · EST. 17 FEBRUARY 2022</span>
+        <span class="hub-foot-mid" aria-hidden="true">◇</span>
+        <span>CODE × CONCRETE · <span lang="am">የእኛ መዝገብ</span></span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ ORIGIN -->
+    <section class="view chapter" id="view-origin" data-route="#/origin" data-title="The Origin — The Beautiful Accident" aria-labelledby="origin-title">
+      <div class="chapter-hero shell">
+        <p class="kicker"><span>01</span> THE ORIGIN <em lang="am">መነሻ</em></p>
+        <p class="date-stamp">FILE 000 <b>·</b> THE UNIVERSE, CORRECTING ITSELF</p>
+        <h2 id="origin-title" class="split">A wrong reply.<br><em>A right connection.</em></h2>
+        <p class="am-line" lang="am">አንድ የተሳሳተ መልስ። አንድ ትክክለኛ ግንኙነት።</p>
+        <p class="lede">It started in a TikTok comment thread. You thought you were replying to someone else. I stepped in to explain that we were actually on the same side — a small apology, a little laughter, and somehow the conversation continued.</p>
+      </div>
+
+      <div class="chapter-stage shell origin-grid">
+        <div class="origin-copy reveal">
+          <p class="eyebrow">A SMALL GLITCH IN THE UNIVERSE</p>
+          <p>Neither of us planned it. That is part of what makes it ours. A mistaken reply became a conversation, the conversation became direct messages, and the direct messages became one of the steadiest friendships I have ever known.</p>
+          <p>This archive keeps the early evidence in order — not to prove anything, but to remind us how gently it all began.</p>
+          <blockquote class="pull-quote">“You were looking for the right comment.<br><span>You accidentally found your person.”</span></blockquote>
+        </div>
+
+        <aside class="incident-card reveal" aria-label="Incident report summary">
+          <div class="hud-card-head">
+            <span>INCIDENT REPORT</span>
+            <span class="hud-live"><i></i> LOGGED</span>
+          </div>
+          <div class="incident-diagram" aria-hidden="true">
+            <svg viewBox="0 0 340 150" role="img">
+              <defs>
+                <linearGradient id="traceGold" x1="0" x2="1">
+                  <stop offset="0" stop-color="#d9b77a" stop-opacity=".18"/>
+                  <stop offset=".5" stop-color="#f0dfbd" stop-opacity=".95"/>
+                  <stop offset="1" stop-color="#6f9fbe" stop-opacity=".3"/>
+                </linearGradient>
+              </defs>
+              <path class="trace-path" d="M12 118H86l22-46h54l20 33h62l18-64h54" fill="none" stroke="url(#traceGold)" stroke-width="1.2"/>
+              <path d="M12 118h318M12 16v102" fill="none" stroke="#6f9fbe" stroke-opacity=".22" stroke-width=".8"/>
+              <circle cx="86" cy="118" r="2.6" fill="#d9b77a"/><circle cx="162" cy="72" r="2.6" fill="#f0dfbd"/><circle cx="244" cy="105" r="2.6" fill="#d9b77a"/><circle cx="316" cy="41" r="3.4" fill="#f0dfbd"/>
+              <text x="12" y="139" fill="#7f93a9" font-family="monospace" font-size="7" letter-spacing="1.2">TIKTOK THREAD</text>
+              <text x="134" y="139" fill="#7f93a9" font-family="monospace" font-size="7" letter-spacing="1.2">APOLOGY</text>
+              <text x="226" y="139" fill="#7f93a9" font-family="monospace" font-size="7" letter-spacing="1.2">DIRECT MESSAGE</text>
+              <text x="264" y="29" fill="#d9b77a" font-family="monospace" font-size="7" letter-spacing="1.2">US</text>
+            </svg>
+          </div>
+          <dl class="incident-rows">
+            <div><dt>TYPE</dt><dd>Beautiful accident</dd></div>
+            <div><dt>SOURCE</dt><dd>TikTok comment thread</dd></div>
+            <div><dt>RESULT</dt><dd>Friendship, ongoing</dd></div>
+            <div><dt>STATUS</dt><dd class="good">Foundation stable</dd></div>
+          </dl>
+          <p class="hud-foot">NO PLANS WERE MADE. NONE WERE NEEDED.</p>
+        </aside>
+      </div>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/"><span>← CORE</span><b>The archive core</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/signal"><span>NEXT CHAPTER →</span><b>The first signal</b></a>
+      </nav>
+    </section>
+
+    <!-- ======================================================= FIRST SIGNAL -->
+    <section class="view chapter" id="view-signal" data-route="#/signal" data-title="The First Signal — The Beautiful Accident" aria-labelledby="signal-title">
+      <div class="chapter-hero shell">
+        <p class="kicker"><span>02</span> THE FIRST SIGNAL <em lang="am">የመጀመሪያው ምልክት</em></p>
+        <p class="date-stamp">17 FEBRUARY 2022 <b>·</b> 06:55 PM</p>
+        <h2 id="signal-title" class="split">One tiny<br><em>“Hi.”</em></h2>
+        <p class="am-line" lang="am">ታሪክ በአንድ ትንሽ “ሰላም” ተጀመረ።</p>
+        <p class="lede">The comment-thread coincidence found its way into direct messages. My first little hello was hardly a grand speech — just a greeting, and the beginning of a conversation neither of us knew would matter this much.</p>
+      </div>
+
+      <div class="chapter-stage shell chapter-grid">
+        <div class="chapter-copy reveal">
+          <p class="eyebrow">SOURCE ARTIFACT · UNALTERED</p>
+          <p>Your reply, the apology for the wrong foot, and that first exchange deserve to stay exactly as they were. No recreated chat. No rewritten history. Just the real screenshot, preserved as it arrived.</p>
+          <p>The timestamp is part of the memory: <strong>February 17, 2022, at 6:55 PM</strong> — the moment a mistaken thread became a direct line.</p>
+          <p class="pull-quote">A whole story, hiding inside one small greeting.</p>
+          <div class="clearance-strip" aria-hidden="true">
+            <span>CHANNEL</span><b>DIRECT</b><span>SIGNAL</span><b>STRONG</b>
+          </div>
+        </div>
+
+        <figure class="artifact artifact-dm reveal">
+          <div class="artifact-top">
+            <span>ORIGINAL TIKTOK DM</span>
+            <span>17.02.2022 / 18:55</span>
+          </div>
+          <button class="artifact-media" type="button" data-file="assets/first-tiktok-dm.jpg" data-cat="The first signal" data-title="The first hello — 17 February 2022, 6:55 PM" data-am="የመጀመሪያው ሰላም — 17 የካቲት 2022" aria-label="Inspect the original first TikTok direct-message screenshot">
+            <img src="assets/first-tiktok-dm.jpg" width="562" height="1280" alt="Original TikTok direct-message screenshot dated February 17 at 6:55 PM, showing the first greeting and the reply." loading="lazy" decoding="async">
+            <span class="zoom-hint" aria-hidden="true">INSPECT SOURCE ↗</span>
+          </button>
+          <figcaption><span>ARCHIVE 001 · SOURCE IMAGE</span><span>PRESERVED UNALTERED</span></figcaption>
+        </figure>
+      </div>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/origin"><span>← PREVIOUS</span><b>The origin</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/voice"><span>NEXT CHAPTER →</span><b>The first voice</b></a>
+      </nav>
+    </section>
+
+    <!-- ======================================================== FIRST VOICE -->
+    <section class="view chapter voice-chapter" id="view-voice" data-route="#/voice" data-title="The First Voice — The Beautiful Accident" aria-labelledby="voice-title">
+      <div class="chapter-hero shell">
+        <p class="kicker"><span>03</span> THE FIRST VOICE <em lang="am">የመጀመሪያው ድምጽ</em></p>
+        <p class="date-stamp">AN ORIGINAL VOICE NOTE <b>·</b> AMHARIC</p>
+        <h2 id="voice-title" class="split">Before the story<br>had a face, <em>it had a voice.</em></h2>
+        <p class="am-line" lang="am">ታሪካችን ፊት ከመያዙ በፊት ድምጽ ነበረው።</p>
+        <p class="lede">Your first voice message was a short Amharic poem — written when you were young for a fictional character, and later dedicated to me. Press play: the core in the background will pulse with it.</p>
+      </div>
+
+      <div class="chapter-stage shell voice-stage">
+        <div class="voice-visual reveal" aria-hidden="true">
+          <div class="voice-ring ring-one"></div>
+          <div class="voice-ring ring-two"></div>
+          <div class="voice-ring ring-three"></div>
+          <div class="voice-core">
+            <span>VOICE<br>ARCHIVE</span>
+            <b>03</b>
+            <small>PRIVATE FREQUENCY</small>
+          </div>
+          <div class="wave-bars" id="waveBars"></div>
+          <div class="voice-caption">AN AUDIO MEMORY<br>THAT STILL FEELS PRESENT</div>
+        </div>
+
+        <div class="chapter-copy reveal">
+          <p class="eyebrow">ORIGINAL RECORDING · NO SUBSTITUTES</p>
+          <p>It carries a part of your earlier world — and a part of the beginning of ours. I kept the recording untouched: no artificial voice, no substitute soundtrack, no one speaking over you.</p>
+          <p class="pull-quote">Some voices don't need to be translated to be remembered.</p>
+
+          <div class="voice-player">
+            <audio id="voiceAudio" preload="metadata" src="assets/first-voice.mp3"></audio>
+            <div class="voice-player-main">
+              <button class="voice-play" id="voicePlay" type="button" aria-label="Play the original Amharic voice note">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5Z" fill="currentColor"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z" fill="currentColor"/></svg>
+              </button>
+              <div class="voice-meter">
+                <div class="wave-bars wave-bars-inline" id="waveBarsInline" aria-hidden="true"></div>
+                <input class="voice-seek" id="voiceSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek through the voice note">
+                <div class="voice-meta"><span id="voiceCurrent">0:00</span><span id="voiceDuration">--:--</span></div>
+              </div>
+            </div>
+            <p class="voice-status" id="audioState" aria-live="polite">READY WHEN YOU ARE</p>
+            <p class="voice-disclaimer">ORIGINAL FILE · NO AI VOICE · NO INVENTED TRANSCRIPT</p>
+            <noscript><audio controls src="assets/first-voice.mp3" aria-label="Play the original Amharic voice note"></audio></noscript>
+          </div>
+        </div>
+      </div>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/signal"><span>← PREVIOUS</span><b>The first signal</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/mystery"><span>NEXT CHAPTER →</span><b>The mystery file</b></a>
+      </nav>
+    </section>
+
+    <!-- ======================================================= MYSTERY FILE -->
+    <section class="view chapter" id="view-mystery" data-route="#/mystery" data-title="The Mystery File — The Beautiful Accident" aria-labelledby="mystery-title">
+      <div class="chapter-hero shell">
+        <p class="kicker"><span>04</span> THE MYSTERY FILE <em lang="am">የምስጢር ፋይል</em></p>
+        <p class="date-stamp">01:32 AM <b>·</b> THE FACE-REVEAL OPERATION</p>
+        <h2 id="mystery-title" class="split">A carefully<br>limited <em>preview.</em></h2>
+        <p class="am-line" lang="am">የተደበቀ ፊት። ያልተደበቀ ውይይት።</p>
+        <p class="lede">There was no profile picture to investigate, so I sent you a compromise: a hoodie, an arm, and just enough mystery to keep your curiosity busy.</p>
+      </div>
+
+      <div class="chapter-stage shell chapter-grid">
+        <div class="chapter-copy reveal">
+          <p class="eyebrow">SUBJECT FILE · PARTIALLY DECLASSIFIED</p>
+          <p>It was a little ridiculous. It was also very much us — playful, curious, and discovering each other one small reveal at a time.</p>
+          <p>Only the time is on record: <strong>1:32 AM</strong>. The date stays unclaimed, because some details are allowed to remain a mystery.</p>
+          <p class="pull-quote">The face was hidden. The conversation was not.</p>
+          <div class="clearance-strip" aria-hidden="true">
+            <span>CLEARANCE LEVEL</span><b>CURIOUS</b><span>REDACTION</span><b>HOODIE</b>
+          </div>
+        </div>
+
+        <figure class="artifact artifact-portrait reveal">
+          <div class="artifact-top">
+            <span>SUBJECT / PARTIALLY DECLASSIFIED</span>
+            <span>01:32 AM</span>
+          </div>
+          <button class="artifact-media" type="button" data-file="assets/first-reveal.jpg" data-cat="The mystery file" data-title="The 1:32 AM reveal — hoodie, arm, mystery" data-am="የ1:32 ማምሻው ግርጭት" aria-label="Inspect the first partially concealed photograph">
+            <img src="assets/first-reveal.jpg" width="960" height="1280" alt="A deliberately partially concealed photograph of a person in a hoodie." loading="lazy" decoding="async">
+            <span class="zoom-hint" aria-hidden="true">INSPECT SOURCE ↗</span>
+          </button>
+          <figcaption><span>ARCHIVE 003 · THE FIRST MYSTERIOUS PHOTO</span><span>ORIGINAL FILE</span></figcaption>
+        </figure>
+      </div>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/voice"><span>← PREVIOUS</span><b>The first voice</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/plan"><span>NEXT CHAPTER →</span><b>The first plan</b></a>
+      </nav>
+    </section>
+
+    <!-- ====================================================== FIRST PLAN -->
+    <section class="view chapter" id="view-plan" data-route="#/plan" data-title="The First Plan — The Beautiful Accident" aria-labelledby="plan-title">
+      <div class="interlude" aria-hidden="true">
+        <div class="interlude-grid"></div>
+        <div class="interlude-inner reveal">
+          <span class="eyebrow">THE FIRST PLAN · <span lang="am">የመጀመሪያው እቅድ</span></span>
+          <p>Anticipation is a place, too.</p>
+          <p class="interlude-am" lang="am">ጉጉትም አንድ ቦታ ነው።</p>
+        </div>
+      </div>
+
+      <div class="chapter-hero shell">
+        <p class="kicker"><span>05</span> THE FIRST PLAN <em lang="am">የመጀመሪያው እቅድ</em></p>
+        <p class="date-stamp"><span lang="am">ሰኔ 4, 2014 ዓ.ም.</span> <b>·</b> 11 JUNE 2022</p>
+        <h2 id="plan-title" class="split">The date we<br><em>first imagined.</em></h2>
+        <p class="am-line" lang="am">እቅዱ ተቀየረ። ጉጉቱ ግን ትዝታ ሆነ።</p>
+        <p class="lede">This is the calendar screenshot I saved when I first proposed that we meet — the first time a friendship appointment got a date on paper.</p>
+      </div>
+
+      <div class="chapter-stage shell chapter-grid reverse">
+        <figure class="artifact artifact-calendar reveal">
+          <div class="artifact-top">
+            <span>ORIGINAL CALENDAR ARTIFACT</span>
+            <span>FIRST PROPOSED DATE</span>
+          </div>
+          <button class="artifact-media" type="button" data-file="assets/proposed-date-calendar.jpg" data-cat="The first plan" data-title="Sene 4, 2014 E.C. / 11 June 2022 — the first proposed date" data-am="ሰኔ 4, 2014 ዓ.ም. / 11 ሰኔ 2022 — የመጀመሪያው የተመረጠ ቀን" aria-label="Inspect the original calendar screenshot with the proposed date">
+            <img src="assets/proposed-date-calendar.jpg" width="561" height="1280" alt="Original Ethiopian calendar screenshot with Sene 4 circled and a handwritten May 11 note." loading="lazy" decoding="async">
+            <span class="zoom-hint" aria-hidden="true">INSPECT SOURCE ↗</span>
+          </button>
+          <figcaption><span>ARCHIVE 004 · <span lang="am">ሰኔ 4, 2014 ዓ.ም.</span> / 11 JUNE 2022</span><span>FIRST PROPOSAL</span></figcaption>
+        </figure>
+
+        <div class="chapter-copy reveal">
+          <p class="eyebrow">CLARIFICATION / 05</p>
+          <p>The handwritten <strong>“May 11”</strong> was my mistaken Gregorian note. What I meant to circle was <strong lang="am">ሰኔ 4, 2014 ዓ.ም.</strong> — <strong>June 11, 2022</strong>. The screenshot itself is untouched; only the memory around it got a gentle correction.</p>
+          <p>That was the first plan. Life adjusted the calendar, and we met earlier — but the excitement around that first date was part of our story too, so it stays in the archive.</p>
+          <p class="pull-quote">The plan changed. The anticipation became a memory.</p>
+          <aside class="annotation-note">
+            <span class="annotation-index">NOTE / SOURCE INTEGRITY</span>
+            <p>The original image is preserved exactly as supplied. No correction was painted over it — the correction lives here, beside it.</p>
+          </aside>
+        </div>
+      </div>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/mystery"><span>← PREVIOUS</span><b>The mystery file</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/meeting"><span>NEXT CHAPTER →</span><b>The first meeting</b></a>
+      </nav>
+    </section>
+
+    <!-- ============================================================ ARRIVAL -->
+    <section class="view chapter arrival-chapter" id="view-meeting" data-route="#/meeting" data-title="The First Meeting — The Beautiful Accident" aria-labelledby="meeting-title">
+      <div class="arrival-shell shell">
+        <p class="kicker arrive-kicker"><span>06</span> THE DAY IT BECAME REAL <em lang="am">በእውነት የተገናኘንበት ቀን</em></p>
+
+        <div class="arrival-date reveal">
+          <div class="date-number">21</div>
+          <div class="date-side"><span>MAY</span><b>2022</b></div>
+        </div>
+
+        <p class="arrival-ethiopic" lang="am">ቅዳሜ <b>·</b> ግንቦት 13, 2014 ዓ.ም.</p>
+        <h2 id="meeting-title" class="split reveal">Bar Centro.<br><em>Piassa. Just before noon.</em></h2>
+        <p class="arrival-copy reveal">After 11:30 in the morning, minutes before midday, the online story stepped into the same room. The first meeting. A real place, a real day, and a memory that still carries its own quiet gravity.</p>
+
+        <dl class="arrival-grid reveal">
+          <div><dt>LOCATION</dt><dd>Bar Centro · Piassa<br><small lang="am">ባር ሴንትሮ · ፒያሳ</small></dd></div>
+          <div><dt>ARRIVAL</dt><dd>After 11:30 AM<br><small>just before midday</small></dd></div>
+          <div><dt>DAY</dt><dd>Saturday<br><small lang="am">ቅዳሜ</small></dd></div>
+          <div><dt>STATUS</dt><dd>First meeting<br><small>real life, unlocked</small></dd></div>
+        </dl>
+
+        <div class="arrival-orbit" aria-hidden="true">
+          <span class="arrival-tick tick-a"></span><span class="arrival-tick tick-b"></span><span class="arrival-tick tick-c"></span>
+        </div>
+
+        <div class="bar-gallery reveal">
+          <div class="bar-gallery-head">
+            <p class="bar-gallery-label">THE PLACE · <span lang="am">ቦቱ</span> <span>BAR CENTRO · PIASSA</span></p>
+            <a class="bar-map" href="https://maps.app.goo.gl/pMstZNJszUwfZyck6?g_st=atm" target="_blank" rel="noopener noreferrer" aria-label="Open Bar Centro location in Google Maps">
+              <span class="bar-map-icon" aria-hidden="true">📍</span>
+              <span class="bar-map-copy">See it on Google Maps <span aria-hidden="true">→</span></span>
+              <span class="bar-map-pin">Piassa · Addis Ababa</span>
+            </a>
+          </div>
+          <div class="bar-strip">
+            <button type="button" data-file="assets/BarCentro1.jpg" data-cat="The meeting" data-title="Bar Centro under its red awning" data-am="ባር ሴንትሮ፣ በቀናት አደባባይ" aria-label="Inspect Bar Centro exterior under the red awning">
+              <img src="assets/BarCentro1.jpg" width="1200" height="905" alt="Bar Centro exterior under its red awning" loading="lazy" decoding="async">
+            </button>
+            <button type="button" data-file="assets/BarCentro2.jpg" data-cat="The meeting" data-title="Bar Centro on a sunny day" data-am="በፒያሳ ውስጥ የተገኘ ቀን" aria-label="Inspect Bar Centro on a sunny day">
+              <img src="assets/BarCentro2.jpg" width="1200" height="897" alt="Bar Centro on a sunny day, Piassa street beyond" loading="lazy" decoding="async">
+            </button>
+            <button type="button" data-file="assets/BarCentro3.jpg" data-cat="The meeting" data-title="Centro Pastry Thank You keepsake" data-am="ባር ሴንትሮ ፓስትሪ" aria-label="Inspect Centro Pastry Thank You keepsake">
+              <img src="assets/BarCentro3.jpg" width="720" height="1280" alt="Centro Pastry Thank You keepsake from the cafe" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/plan"><span>← PREVIOUS</span><b>The first plan</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/hands"><span>NEXT CHAPTER →</span><b>Two hands</b></a>
+      </nav>
+    </section>
+
+    <!-- ============================================================== HANDS -->
+    <section class="view chapter hands-chapter" id="view-hands" data-route="#/hands" data-title="Two Hands — The Beautiful Accident" aria-labelledby="hands-title">
+      <div class="chapter-hero shell">
+        <p class="kicker"><span>07</span> THE FIRST PHOTOGRAPH TOGETHER <em lang="am">የመጀመሪያው የጋራ ፎቶ</em></p>
+        <p class="date-stamp">BAR CENTRO · PIASSA <b>·</b> 21.05.2022 / <span lang="am">ግንቦት 13</span></p>
+        <h2 id="hands-title" class="split">Two hands.<br><em>A whole foundation.</em></h2>
+        <p class="am-line" lang="am">ሁለት እጆች። አንድ መሠረት።</p>
+        <p class="lede">Not a staged portrait, not a perfect pose — simply our hands, together, at the beginning of the real-world chapter.</p>
+      </div>
+
+      <div class="chapter-stage shell hands-grid">
+        <div class="hands-copy reveal">
+          <p class="eyebrow">THE CENTREPIECE · ARCHIVAL TONE</p>
+          <p>This is the photograph I kept coming back to. I even printed a grayscale, sketch-like version and kept it on my wall — a small, physical reminder of something I never wanted to take for granted.</p>
+          <p>The display tone is only a filter on screen. The original file underneath stays exactly as it is.</p>
+          <p class="pull-quote">A small frame. A connection with its own architecture.</p>
+          <div class="hands-actions">
+            <button class="ghost-action" id="handsToggle" type="button" aria-pressed="false">VIEW ORIGINAL COLOUR</button>
+            <span class="hands-note">DISPLAY ONLY · ORIGINAL FILE UNALTERED</span>
+          </div>
+        </div>
+
+        <figure class="hands-artifact reveal">
+          <div class="hands-frame">
+            <img id="handsImage" src="assets/first-hands-bar-centro.jpg" width="1280" height="1280" alt="The first photograph of two hands clasped together at Bar Centro." loading="lazy" decoding="async">
+            <span class="frame-corner corner-tl" aria-hidden="true"></span>
+            <span class="frame-corner corner-tr" aria-hidden="true"></span>
+            <span class="frame-corner corner-bl" aria-hidden="true"></span>
+            <span class="frame-corner corner-br" aria-hidden="true"></span>
+          </div>
+          <figcaption><span>BAR CENTRO · PIASSA</span><span>21.05.2022 / <span lang="am">ግንቦት 13</span></span></figcaption>
+        </figure>
+      </div>
+
+      <div class="chapter-stage shell hands-triptych reveal">
+        <figure class="mini-artifact">
+          <button type="button" data-file="assets/best moment editted.jpg" data-cat="The first photograph" data-title="The sketch that stayed on the wall" data-am="በግድግዳ ላይ የቆየው ስዕል" aria-label="Inspect the line drawing of two clasped hands">
+            <img src="assets/best moment editted.jpg" width="1024" height="1024" alt="A line drawing of two clasped hands wearing beaded bracelets." loading="lazy" decoding="async">
+          </button>
+          <figcaption>THE SKETCH · <span lang="am">ስዕሉ</span></figcaption>
+        </figure>
+        <figure class="mini-artifact">
+          <button type="button" data-file="assets/retouched.jpg" data-cat="The first photograph" data-title="The same clasp, in black and white" data-am="ተመሳሳይ እጆች፣ በጥቁርና ነጭ" aria-label="Inspect the black-and-white photograph of two clasped hands">
+            <img src="assets/retouched.jpg" width="720" height="720" alt="A black-and-white photographic study of two clasped hands." loading="lazy" decoding="async">
+          </button>
+          <figcaption>THE STUDY · <span lang="am">ጥናቱ</span></figcaption>
+        </figure>
+        <figure class="mini-artifact mini-quote">
+          <blockquote>“Some foundations are poured. Ours was held.”</blockquote>
+          <span>STRUCTURAL NOTE / <span lang="am">የመሠረት ማስታወሻ</span></span>
+        </figure>
+      </div>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/meeting"><span>← PREVIOUS</span><b>The first meeting</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/frames"><span>NEXT CHAPTER →</span><b>The story in frames</b></a>
+      </nav>
+    </section>
+
+    <!-- ========================================================= FRAMES -->
+    <section class="view chapter frames-chapter" id="view-frames" data-route="#/frames" data-title="The Story in Frames — The Beautiful Accident" aria-labelledby="frames-title">
+      <div class="chapter-hero shell">
+        <p class="kicker"><span>08</span> THE STORY IN FRAMES <em lang="am">በፎቶዎች ውስጥ ያለው ታሪክ</em></p>
+        <p class="date-stamp">A HAND-PICKED STRIP <b>·</b> FROM THE LARGER ARCHIVE</p>
+        <h2 id="frames-title" class="split">From a little screen<br>to <em>real-life memories.</em></h2>
+        <p class="am-line" lang="am">ከትንሽ ስክሪን ወደ ብዙ ትዝታዎች።</p>
+        <p class="lede">Not every meaningful moment needs a caption. Some are enough simply because they happened.</p>
+      </div>
+
+      <div class="chapter-stage shell">
+        <div class="filmstrip" id="essentialStrip" aria-label="Curated memory highlights"></div>
+        <p class="filmstrip-hint"><span aria-hidden="true">←</span> DRAG, SCROLL OR SWIPE <span aria-hidden="true">→</span></p>
+        <noscript><p class="noscript-note">The highlight strip needs JavaScript. Every photograph is still inside the <code>assets/</code> folder.</p></noscript>
+      </div>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/hands"><span>← PREVIOUS</span><b>Two hands</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/motion"><span>NEXT CHAPTER →</span><b>Moving memories</b></a>
+      </nav>
+    </section>
+
+    <!-- ============================================================ MOTION -->
+    <section class="view chapter motion-chapter" id="view-motion" data-route="#/motion" data-title="Moving Memories — The Beautiful Accident" aria-labelledby="motion-title">
+      <div class="chapter-hero shell">
+        <p class="kicker"><span>09</span> MOVING MEMORIES <em lang="am">በእንቅስቃሴ ያሉ ትዝታዎች</em></p>
+        <p class="date-stamp">THREE ORIGINAL CLIPS <b>·</b> USER-CONTROLLED PLAYBACK</p>
+        <h2 id="motion-title" class="split">Some moments<br><em>refuse to stand still.</em></h2>
+        <p class="am-line" lang="am">አንዳንድ ትዝታዎች መቆየት አይፈልጉም።</p>
+        <p class="lede">Three clips, kept as they were. Press play when you are ready — the archive never starts them for you.</p>
+      </div>
+
+      <div class="chapter-stage shell theater">
+        <figure class="motion-card motion-featured reveal" data-tilt>
+          <div class="motion-frame">
+            <video controls playsinline preload="metadata" poster="assets/together-cafe.jpg" aria-label="Play a short original video memory of the two friends together">
+              <source src="assets/together-video.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+            <span class="motion-badge">CLIP / 01</span>
+          </div>
+          <figcaption><span>A MOMENT THAT MOVES</span><span lang="am">ትዝታ በእንቅስቃሴ</span></figcaption>
+        </figure>
+
+        <div class="theater-row">
+          <figure class="motion-card reveal" data-tilt>
+            <div class="motion-frame">
+              <video controls playsinline preload="metadata" poster="assets/first time in Dubai1.jpg" aria-label="Play the original edited clip from the first Dubai experience">
+                <source src="assets/our first Dubai experience editted clip.mp4" type="video/mp4">
+                Your browser does not support video playback.
+              </video>
+              <span class="motion-badge">CLIP / 02</span>
+            </div>
+            <figcaption><span>OUR FIRST DUBAI EXPERIENCE</span><span lang="am">የመጀመሪያው የዱባይ ጉዞ</span></figcaption>
+          </figure>
+
+          <figure class="motion-card reveal" data-tilt>
+            <div class="motion-frame">
+              <video controls playsinline preload="metadata" poster="assets/photo_2026-12-05_16-13-24.jpg" aria-label="Play the original Bet Tekie clip from the archive">
+                <source src="assets/BetTekie2.mp4" type="video/mp4">
+                Your browser does not support video playback.
+              </video>
+              <span class="motion-badge">CLIP / 03</span>
+            </div>
+            <figcaption><span>BET TEKIE · <span lang="am">ቤት ጤቄ</span></span><span>ARCHIVE CLIP</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/frames"><span>← PREVIOUS</span><b>The story in frames</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/archive"><span>NEXT CHAPTER →</span><b>The whole archive</b></a>
+      </nav>
+    </section>
+
+    <!-- =========================================================== ARCHIVE -->
+    <section class="view chapter vault-chapter" id="view-archive" data-route="#/archive" data-title="The Whole Archive — The Beautiful Accident" aria-labelledby="archive-title">
+      <div class="chapter-hero shell">
+        <p class="kicker"><span>10</span> THE WHOLE ARCHIVE <em lang="am">ሙሉ መዝገቡ</em></p>
+        <p class="date-stamp">EVERY FRAME WE KEPT <b>·</b> ALL ORIGINAL FILES</p>
+        <h2 id="archive-title" class="split">Every frame<br><em>we kept.</em></h2>
+        <p class="am-line" lang="am">የጠበቅነው እያንዳንዱ ፍሬም።</p>
+        <p class="lede">Not a highlights reel — the whole shelf. The unposed days, the road, the traditions, the contact sheets, and the small frames that would otherwise slip away.</p>
+      </div>
+
+      <div class="chapter-stage shell">
+        <div class="vault-toolbar">
+          <div class="filter-chips" id="filterChips" role="group" aria-label="Filter memories"></div>
+          <p class="vault-status" id="vaultStatus" aria-live="polite">SHOWING ALL FRAMES</p>
+        </div>
+
+        <div class="archive-grid" id="archiveGrid" aria-label="Complete photo archive"></div>
+        <noscript><p class="noscript-note">The complete archive wall needs JavaScript. Every photograph is still available inside the <code>assets/</code> folder.</p></noscript>
+      </div>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/motion"><span>← PREVIOUS</span><b>Moving memories</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/disciplines"><span>NEXT CHAPTER →</span><b>Two disciplines</b></a>
+      </nav>
+    </section>
+
+    <!-- ======================================================= DISCIPLINES -->
+    <section class="view chapter blueprint-chapter" id="view-disciplines" data-route="#/disciplines" data-title="Two Disciplines, One Foundation — The Beautiful Accident" aria-labelledby="disciplines-title">
+      <div class="blueprint-grid" aria-hidden="true"></div>
+      <div class="chapter-hero shell">
+        <p class="kicker"><span>11</span> TWO DISCIPLINES · ONE FOUNDATION <em lang="am">ሁለት ሙያ · አንድ መሠረት</em></p>
+        <p class="date-stamp">CODE <b>×</b> CONCRETE <b>·</b> SIGNAL <b>×</b> SOUL</p>
+        <h2 id="disciplines-title" class="split">You build structures.<br>I build with code.<br><em>We found a foundation.</em></h2>
+        <p class="am-line" lang="am">አንቺ ሥራ ተሰራቺ፤ እኔ በኮድ እሠራለሁ፤ መሠረት ግን አንድ ነው።</p>
+        <p class="lede">Two professions, one shared language: things that hold — under load, over time, through weather.</p>
+      </div>
+
+      <div class="chapter-stage shell">
+        <div class="discipline-grid reveal">
+          <article class="discipline-card" data-tilt>
+            <div class="discipline-head"><span class="discipline-icon" aria-hidden="true">&lt;/&gt;</span><span>DISCIPLINE / 01</span></div>
+            <b class="discipline-title">DEVELOPMENT</b>
+            <p class="discipline-sub">LOGIC · SYSTEMS · CONNECTIONS</p>
+            <pre class="code-lines" aria-hidden="true"><code><span class="c-key">const</span> friendship = {
+  <span class="c-key">origin</span>: <span class="c-str">"a wrong reply"</span>,
+  <span class="c-key">status</span>: <span class="c-str">"still loading"</span>,
+  <span class="c-key">foundation</span>: <span class="c-str">"stable"</span>
+};</code></pre>
+            <div class="node-row" aria-hidden="true"><span></span><i></i><span></span><i></i><span></span><i></i><span class="gold"></span></div>
+          </article>
+
+          <div class="discipline-bridge" aria-hidden="true">
+            <span class="bridge-node"></span>
+            <span class="bridge-line"></span>
+            <b>+</b>
+            <span class="bridge-line"></span>
+            <span class="bridge-node"></span>
+          </div>
+
+          <article class="discipline-card" data-tilt>
+            <div class="discipline-head"><span class="discipline-icon" aria-hidden="true">⌁</span><span>DISCIPLINE / 02</span></div>
+            <b class="discipline-title">STRUCTURAL / CIVIL</b>
+            <p class="discipline-sub">FORM · FORCE · FOUNDATIONS</p>
+            <svg class="blueprint-drawing" viewBox="0 0 280 120" role="img" aria-label="A small architectural line drawing of a pavilion">
+              <g fill="none" stroke="currentColor" stroke-width=".8">
+                <path class="load-path" d="M18 104h244M38 104V56h204v48M38 56l102-34 102 34M70 104V72h40v32M170 104V72h40v32M140 22v82" opacity=".8"/>
+                <path d="M38 56h204M70 72h140M18 104h244" opacity=".35"/>
+                <circle cx="140" cy="42" r="3" fill="currentColor" stroke="none"/>
+              </g>
+              <text x="18" y="116" fill="currentColor" font-family="monospace" font-size="6" opacity=".6">SECTION A–A · SCALE 1:100</text>
+            </svg>
+            <div class="node-row" aria-hidden="true"><span></span><i></i><span></span><i></span><span></span><i></i><span class="gold"></span></div>
+          </article>
+        </div>
+
+        <div class="trace-row reveal">
+          <button class="ghost-action trace-action" id="traceFoundation" type="button" aria-pressed="false">TRACE THE LOAD PATH</button>
+          <span class="hands-note">WATCH THE 3D STRUCTURE · <span lang="am">ጭፍንውን ተከተል</span></span>
+        </div>
+
+        <p class="blueprint-copy reveal">You're trained to understand what makes structures stand. I'm trained to make ideas work through lines of code. Somewhere between those two worlds, we built something neither of us set out to design: a friendship made of small messages, shared humour, patience and care.</p>
+        <blockquote class="blueprint-quote reveal">“Not every lasting structure is made of concrete.<br><span>Some are built through the way we show up.”</span></blockquote>
+      </div>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/archive"><span>← PREVIOUS</span><b>The whole archive</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/letter"><span>NEXT CHAPTER →</span><b>The letter</b></a>
+      </nav>
+    </section>
+
+    <!-- ============================================================= LETTER -->
+    <section class="view chapter letter-chapter" id="view-letter" data-route="#/letter" data-title="The Letter — The Beautiful Accident" aria-labelledby="letter-title">
+      <div class="chapter-hero shell">
+        <p class="kicker"><span>12</span> A NOTE BEFORE THE NEXT CHAPTER <em lang="am">ከሚቀጥለው ምዕራፍ በፊት</em></p>
+        <p class="date-stamp">FOR MY MAMAYE <b>·</b> <span lang="am">ለማማዬ</span></p>
+        <h2 id="letter-title" class="split">A few kilometres<br><em>are not a goodbye.</em></h2>
+        <p class="am-line" lang="am">ስንት ኪሎ ሜትር ምንም አይቀይርም።</p>
+      </div>
+
+      <div class="chapter-stage shell letter-wrap reveal">
+        <div class="letter-glow" aria-hidden="true"></div>
+        <article class="letter-card">
+          <div class="letter-topline"><span>READ WHENEVER YOU NEED IT</span><span>EST. 17.02.2022</span></div>
+          <p class="letter-am" lang="am">ማማዬ፣ ይህ መዝገብ ለአንቺ ነው።</p>
+          <h3>My dearest Bethy,</h3>
+          <p>Before I move to my new place, I wanted to leave you something that would outlast the packing, the new routes and the change of address.</p>
+          <p>Thank you for the kindness, laughter, patience and affection you brought into my life. You entered through one mistaken reply and became one of the most extraordinary blessings I never could have planned.</p>
+          <p>I don't say that to make you responsible for my happiness or to place anything on your shoulders. I say it because kindness deserves to be acknowledged, and yours has mattered to me deeply.</p>
+          <p>You have been my Bethy, my Mamaye, my Enate — a bond with its own language, humour, tenderness and understanding. A few kilometres may change the route to your door. They cannot undo the foundation we have built.</p>
+          <p>Whenever life gets busy, whenever either of us needs a reminder of how blessed we are to have found this friendship, I hope this little archive brings us back to the beginning — and makes us smile at how beautifully accidental it all was.</p>
+          <p>Thank you for being you. I will keep cheering for you, teasing you, appreciating you and carrying this friendship with me.</p>
+          <div class="letter-signature">With all my affection,<br><span>Your developer friend — still under construction.</span></div>
+
+          <div class="letter-seal-row">
+            <button class="seal-button" id="sealButton" type="button" aria-expanded="false" aria-controls="postscript">
+              <span class="seal-mark" aria-hidden="true">B</span>
+              <span class="seal-copy"><b>ONE LAST FILE</b><small>P.S. — OPEN THE POSTSCRIPT</small></span>
+            </button>
+            <span class="letter-coord">WITH LOVE · <span lang="am">በፍቅር</span></span>
+          </div>
+
+          <div class="postscript" id="postscript" hidden>
+            <span class="postscript-label">POSTSCRIPT / <span lang="am">ተጨማሪ ማስታወሻ</span></span>
+            <p>Plot twist: you thought you were correcting somebody else's comment. Somehow, you ended up with a developer who archives everything. I regret nothing. 😄</p>
+            <p lang="am">አንድ የተሳሳተ መልስ፤ አንድ የተሳሳተ ቀን፤ እና አንድ በጣም ትክክለኛ ጓደኝነት።</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="letter-footnote shell">A PRIVATE-FEELING PAGE, NOT A PASSWORD-PROTECTED ONE. <span>ANYONE WITH THE LINK CAN OPEN IT.</span></p>
+
+      <nav class="pager shell" aria-label="Chapter pagination">
+        <a class="pager-link" href="#/disciplines"><span>← PREVIOUS</span><b>Two disciplines</b></a>
+        <a class="pager-index" href="#/">INDEX</a>
+        <a class="pager-link right" href="#/"><span>RETURN →</span><b>Back to the core</b></a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- ================================================================ FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-seal" id="footerSeal" aria-hidden="true">B</div>
+      <p class="footer-title">THE BEAUTIFUL ACCIDENT <span>·</span> AN ARCHIVE OF US</p>
+      <p class="footer-am" lang="am">በስህተት የጀመረ፤ መሠረት የሆነ።</p>
+      <p class="footer-line">Some connections deserve their own place in time.</p>
+      <div class="footer-meta">
+        <span>EST. 17 FEBRUARY 2022</span>
+        <span>BUILT WITH CARE · THREE.JS LAYER VIA CDN</span>
+        <span><a href="#/">RETURN TO THE CORE ↑</a></span>
+      </div>
+      <p class="footer-privacy">Not indexed by search engines. That is a discoverability precaution, not access control.</p>
+    </div>
+  </footer>
+
+  <div id="fallback-note" class="fallback-note" hidden>
+    <b>3D layer offline.</b> The archive, photographs, audio and video still work. You are seeing the 2D memory layer.
+  </div>
+
+  <noscript>
+    <div class="noscript-banner">
+      <b>JavaScript is off — you are reading the paper version of the archive.</b>
+      <p>All eleven chapters are stacked below in reading order. The 3D core, chapter routing, the photo wall and the highlight strip need JavaScript; the story, screenshots, photographs, audio and video below still work. Every original file also lives in the <code>assets/</code> folder.</p>
+    </div>
+  </noscript>
+
+  <!-- Accessible full-screen viewer for every photograph. -->
+  <dialog class="lightbox" id="lightbox" aria-label="Memory viewer">
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <div class="lightbox-meta"><span id="lbCount">01 / 72</span><span id="lbCat">THE ARCHIVE</span></div>
+        <button class="lightbox-close" id="lbClose" type="button" aria-label="Close memory viewer">CLOSE ×</button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-nav prev" id="lbPrev" type="button" aria-label="Previous memory">‹</button>
+        <img id="lbImage" alt="">
+        <button class="lightbox-nav next" id="lbNext" type="button" aria-label="Next memory">›</button>
+      </div>
+      <div class="lightbox-caption">
+        <p class="lb-title" id="lbTitle"></p>
+        <p class="lb-am" id="lbAm" lang="am"></p>
+        <p class="lb-alt" id="lbAlt"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+</body>
+</html>

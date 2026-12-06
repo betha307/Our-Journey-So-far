@@ -1,0 +1,18 @@
+PRE-GIFT TEST CHECKLIST
+[ ] Serve locally: python -m http.server 8000
+[ ] Visit http://localhost:8000
+[ ] Confirm first TikTok DM screenshot is visible and timestamp is 17 Feb 2022, 6:55 PM
+[ ] Confirm calendar chapter reads Sene 4 / June 11, 2022 (first proposal)
+[ ] Confirm actual meeting chapter reads May 21, 2022 / Ginbot 13, 2014 E.C. (Saturday)
+[ ] Confirm Bar Centro, Piassa, after 11:30 AM / just before noon
+[ ] Confirm first joined-hands photograph looks correct
+[ ] Play original voice note manually; do not add a transcript or translation unless verified
+[ ] Play video manually
+[ ] Check mobile 360–430px and desktop
+[ ] Test prefers-reduced-motion
+[ ] Test with WebGL disabled or CDN blocked; content should remain usable
+[ ] Decide whether hosted personal materials are acceptable to be accessible to anyone with the URL
+[ ] Deploy folder to Netlify Drop
+[ ] Generate QR from actual HTTPS URL
+[ ] Print gift card; scan the code with a second phone
+[ ] Ask another person to sanity-check layout before gifting

@@ -1,0 +1,10 @@
+VERSION 2 — 3D MEMORY ARCHIVE
+- Added the original February 17, 2022 · 6:55 PM TikTok DM screenshot.
+- Corrected the first proposed date to Sene 4, 2014 E.C. / June 11, 2022.
+- Added the actual first-meeting milestone: Saturday, May 21, 2022 / Ginbot 13, 2014 E.C.; Bar Centro, Piassa; after 11:30 AM, just before noon.
+- Reframed the first joined-hands photo as the real-meeting centrepiece, irrespective of its filename.
+- Added a real Three.js WebGL scene with a faceted archive core, signal rings, structural wireframe, milestone nodes and particles.
+- Added subtle scroll and pointer response; audio-responsive 3D pulse and waveform (only after the user presses Play).
+- Added mobile-performance limits, reduced-motion support and a fallback if WebGL/CDN is unavailable.
+- Added a printable QR invitation and URL-based QR generator.
+- Updated the master prompt and privacy/deployment instructions.

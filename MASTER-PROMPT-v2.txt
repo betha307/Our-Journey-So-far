@@ -1,0 +1,87 @@
+MASTER PROMPT — THE BEAUTIFUL ACCIDENT
+AN ARCHIVE OF US · 3D DIGITAL MEMORY CAPSULE
+
+ROLE
+Act as a world-class creative technologist, cinematic interactive-experience director, UX writer, motion designer, Three.js/WebGL engineer, accessibility specialist and front-end performance engineer. Build and refine a polished, emotionally authentic, mobile-first 3D digital memory capsule. This is a finished gift, not a generic portfolio, landing page, wedding template or proof-of-concept.
+
+THE CENTRAL CONCEPT
+Title: THE BEAUTIFUL ACCIDENT — An Archive of Us.
+A private-feeling, interactive digital museum documenting how an accidental TikTok comment-thread misunderstanding became a remarkably affectionate, lasting friendship. The physical gift is a premium printed card with a QR code. Scanning it opens the archive. The card should say, in essence: “Whenever either of us needs to remind our souls how blessed we are to have found this friendship, scan here.”
+
+PEOPLE AND TONE
+The recipient is Bethelhem, affectionately called Bethy, Mamaye and Enate. The sender is her close friend, a developer; she is a structural/civil engineer by profession. Their professional worlds may inform the visual metaphor: code, signals, systems and networks meeting architectural geometry, blueprints, forces and foundations. Use this as a subtle creative motif, not a personality stereotype.
+The bond is deeply affectionate, loyal, intimate and motherly in tenderness. Do NOT present it as a conventional romantic partnership, sexual relationship, wedding, proposal or breakup. The tone is grateful, playful, emotionally mature, warm and sincere. The gift must not make her responsible for the sender’s wellbeing or imply that she owes anything in return.
+
+VERIFIED STORY AND CHRONOLOGY
+1. The earliest spark was a mistaken reply in a TikTok comment thread. She thought she was replying to another commenter. The sender clarified that they were actually on the same side. She apologized, and the exchange quickly moved into direct messages.
+2. The first direct message is evidenced by the supplied screenshot: February 17, 2022, 6:55 PM. The sender's first DM was a simple “Hi” greeting/sticker; her reply and apology are visible in the same original screenshot. The screenshot must be used as an authentic source artifact. Never recreate it as a fake chat UI or alter the visible timestamp.
+3. She later sent the first voice message: a short Amharic poem she had written when young for a fictional character, which she later dedicated to the sender. Preserve the original recording intact. No AI voice, voice cloning, invented transcript, unverified translation, dubbing or narration over it. Date not confirmed; do not invent one.
+4. The sender's first partly concealed hoodie/arm photograph was sent at 1:32 AM. It was a playful, mysterious first reveal. The supplied note associates it with 12-04-2022, but date format is ambiguous; use only “1:32 AM” unless the date is independently verified.
+5. The first proposed meeting date was ሰኔ 4, 2014 E.C. = June 11, 2022. The calendar screenshot has a handwritten “May 11” note, which the sender now clarifies was a mistaken Gregorian annotation; the intended date was Sene 4 / June 11. Preserve the original screenshot without editing it. Explain the handwritten note gently as the first proposal, not the actual meeting.
+6. The actual first meeting happened earlier: Saturday, May 21, 2022 = ግንቦት 13, 2014 E.C., at Bar Centro, Piassa, a few minutes before midday, after 11:30 AM. The first joined-hands photo belongs to this meeting. Do not confuse the filename “May_11_2022_BarCentro.jpg” with the corrected actual meeting date; filenames are not evidence of chronology.
+7. Additional supplied artifacts: two photographs of the friends together and a short original video.
+8. The sender is relocating a few kilometres away. The closing message should express that a change of address does not undo the friendship.
+
+ASSET MAPPING
+Use the supplied local assets exactly:
+- assets/first-tiktok-dm.jpg — original first TikTok DM screenshot, date/time Feb 17, 2022 at 6:55 PM.
+- assets/first-voice.mp3 — original Amharic voice note.
+- assets/first-reveal.jpg — partly concealed hoodie/arm photo; timestamp reference 1:32 AM.
+- assets/proposed-date-calendar.jpg — original calendar screenshot; intended date Sene 4, 2014 E.C. / June 11, 2022; handwritten May 11 is a mistaken Gregorian note.
+- assets/first-hands-bar-centro.jpg — first joined-hands photograph from the actual Bar Centro meeting on May 21, 2022 / Ginbot 13, 2014 E.C.
+- assets/together-outdoors.jpg and assets/together-cafe.jpg — two additional photos together.
+- assets/together-video.mp4 — short original video.
+Do not replace these with stock photos, generated faces or fabricated screenshots. Do not infer identities, exact locations beyond those supplied, emotions from expressions, or unsupplied timestamps.
+
+VISUAL EXPERIENCE
+Aim for a premium, restrained, cinematic “memory museum” with a futuristic holographic atmosphere. Main palette: midnight/obsidian navy #080E18, antique gold #D9B77A, muted blueprint blue #243449, warm ivory #F1EADF. Use elegant serif headlines plus clean, modern interface typography. Use subtle fine grain, architectural blueprint lines, gold signal traces, glass-like panels, soft glows and controlled depth. Avoid pink cliché templates, hearts everywhere, roses, glitter, excessive particles, loud neon, stock romance art and generic AI imagery.
+
+THREE.JS / 3D DIRECTION
+Use actual Three.js/WebGL, not a fake CSS-only “3D” claim. Create a custom 3D archive core: a faceted glass/metal memory object, orbiting signal rings, fine architectural wireframe structure, constellation-like milestone nodes, and restrained floating particles. The scene should feel like a digital time capsule built from both code and structural engineering.
+- Use scroll progress to subtly change the scene's rotation, depth or chapter state.
+- Use pointer movement for gentle camera/parallax response on desktop.
+- The original voice playback should make the visualizer and/or core pulse using the Web Audio API only after the visitor presses Play. Never autoplay audio.
+- Make chapter transitions feel cinematic, not slow or obstructive.
+- Optimize for mid-range phones: cap devicePixelRatio, reduce particle count on mobile, pause rendering while tab is hidden, and respect prefers-reduced-motion.
+- Provide a readable, elegant fallback if WebGL or Three.js CDN is unavailable; all text, photos and media controls must still work.
+- Keep the Three.js version pinned and document the CDN dependency. Do not add a build system unless it materially improves reliability.
+
+NARRATIVE / CHAPTERS
+A. Opening: “Some of the best things in life arrive by mistake. And some become a foundation.” A clear “Open the archive” action.
+B. Origin story: mistaken TikTok reply, apology, conversation.
+C. First DM: present the exact original screenshot as a source artifact; highlight Feb 17, 2022 · 6:55 PM. Do not rebuild fake UI.
+D. First voice: Amharic poem audio player, original untouched recording, optional sound-responsive waveform.
+E. Mystery file: 1:32 AM partly concealed photograph with gentle humour.
+F. First proposed date: Sene 4, 2014 E.C. / June 11, 2022. Display the calendar screenshot and gently clarify the May 11 handwritten note.
+G. The actual first meeting: May 21, 2022 / Ginbot 13, 2014 E.C., Saturday; Bar Centro, Piassa; after 11:30 AM, just before noon.
+H. First joined-hands photo: emotional centrepiece; treat with restrained grayscale/archival styling without replacing the original file.
+I. Small gallery: two photos and the short video, user-controlled playback.
+J. “Two disciplines, one foundation”: a concise developer / structural-civil-engineer metaphor.
+K. Closing letter: gratitude, companionship, gentle humour, and reassurance that moving a few kilometres away is not a departure from the friendship. Avoid guilt, pressure or dependency language.
+L. Optional hidden postscript easter egg.
+
+QR INVITATION CARD
+Design a premium printable A5/5x7-style card using the same midnight navy, gold and ivory palette. Front copy should be short and emotionally resonant. Suggested wording:
+“Whenever either of us needs to remind our souls how blessed we are to have found this friendship, scan here.”
+Add a QR placeholder until the final hosted URL exists. Include a smaller instruction: “Headphones recommended for one particular memory.” Generate the QR locally from the final HTTPS URL; never invent or use a placeholder destination QR as if it were live.
+
+TECHNICAL AND ACCESSIBILITY REQUIREMENTS
+- Prefer static HTML, CSS, vanilla JavaScript and Three.js via a pinned CDN import map. No paid API, account system, database, tracker, analytics, or required subscription.
+- Host as a static site. No backend is needed.
+- All original media must be bundled locally.
+- No sound autoplay; user must press Play. Video must be user-controlled.
+- Semantic landmarks, keyboard access, visible focus, descriptive alt text, good contrast, responsive phone-first layout, reduced-motion support.
+- Test at 360px, 390px, 430px and desktop widths.
+- Avoid content shifting, fake loading screens, broken controls and external font dependencies.
+- Make clear that Three.js is loaded from a CDN and therefore needs an internet connection for the 3D effect. Keep the 2D archive functional if the CDN fails.
+- Add `noindex` as a discoverability precaution, while clearly explaining that noindex is not access control. Anyone who receives the URL/QR can potentially open it. Do not claim the archive is password-protected or private unless genuine encryption/authentication is implemented.
+
+DELIVERABLES
+1. Complete website folder with index.html, CSS, JavaScript, Three.js scene, favicon, README and all supplied assets.
+2. Printable QR gift card template.
+3. Local QR generator script that accepts the final URL.
+4. This master prompt / creative brief.
+5. A launch checklist: test timeline, all assets, audio, video, WebGL fallback, reduced motion, mobile layouts, external CDN loading, public-link privacy, final QR scan.
+
+PRIORITY
+Authenticity first. The actual voice, actual screenshots and actual photographs are the emotional technology. Make the 3D layer impressive but never let spectacle bury the memories. Deliver something that loads quickly, works on a phone, and can be deployed in a few minutes without paying for a tool.
