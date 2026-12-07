@@ -5,7 +5,7 @@
    ========================================================================== */
 
 const ROUTES = ['/', '/origin', '/signal', '/voice', '/mystery', '/plan',
-  '/meeting', '/hands', '/frames', '/motion', '/archive', '/disciplines', '/letter'];
+  '/meeting', '/hands', '/frames', '/motion', '/archive', '/disciplines', '/testimony', '/letter'];
 
 const views = [...document.querySelectorAll('.view')];
 const railLinks = [...document.querySelectorAll('[data-rail]')];
@@ -49,7 +49,7 @@ const showView = (route, { focus = true } = {}) => {
   /* chapter HUD + navigation states */
   const key = railKey(route);
   const index = ROUTES.indexOf(route);
-  if (chapterHud) chapterHud.textContent = route === '/' ? 'CORE' : `CH ${String(index).padStart(2, '0')} / 12`;
+  if (chapterHud) chapterHud.textContent = route === '/' ? 'CORE' : `CH ${String(index).padStart(2, '0')} / 13`;
   railLinks.forEach((link) => link.classList.toggle('is-active', link.dataset.rail === key));
   topnavLinks.forEach((link) => {
     const target = link.getAttribute('href');
